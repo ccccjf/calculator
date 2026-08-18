@@ -1,0 +1,198 @@
+/* pages/calculator/calculator.wxss —— 正式版 · 极简浅色（类 iOS） */
+.calc {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #F2F2F7;
+}
+
+/* 上半屏：历史记录（自适应占剩余空间并滚动） */
+.history {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 32rpx 0;
+  overflow: hidden;
+}
+
+.history-head {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.history-title {
+  font-size: 30rpx;
+  color: #8e8e93;
+  font-weight: 600;
+}
+
+.history-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.icon-btn {
+  font-size: 26rpx;
+  color: #007AFF;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(0, 122, 255, 0.08);
+}
+
+.icon-danger {
+  color: #FF3B30;
+  background: rgba(255, 59, 48, 0.08);
+}
+
+.history-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 隐藏历史记录区滚动条 */
+.history-list::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  line-height: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.history-expr {
+  font-size: 30rpx;
+  color: #1c1c1e;
+  font-weight: 600;
+}
+
+.history-result {
+  font-size: 30rpx;
+  color: #1c1c1e;
+  font-weight: 600;
+}
+
+.history-empty {
+  text-align: center;
+  color: #c7ccd4;
+  font-size: 28rpx;
+  padding-top: 70rpx;
+}
+
+/* 下半屏：显示区 + 按键（内容定高，固定完整、不被压缩） */
+.panel {
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.display {
+  flex: none;
+  min-height: 180rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16rpx 8rpx 24rpx;
+}
+
+.preview {
+  font-size: 34rpx;
+  color: #8e8e93;
+  min-height: 46rpx;
+}
+
+.main-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+/* 隐藏横向滚动条 */
+.main-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+.main {
+  display: inline-block;
+  min-width: 100%;
+  text-align: right;
+  font-size: 88rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+  line-height: 1.1;
+}
+
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.key-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.key {
+  flex: 1;
+  height: 124rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46rpx;
+  font-weight: 600;
+  box-shadow: 0 10rpx 24rpx -16rpx rgba(20, 30, 60, 0.25);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.key-zero {
+  flex: 2;
+}
+
+.key-num {
+  background: #ffffff;
+  color: #1c1c1e;
+}
+
+.key-fn {
+  background: #e9edf2;
+  color: #1c1c1e;
+}
+
+.key-op {
+  background: #FF9500;
+  color: #ffffff;
+}
+
+.key-clear {
+  background: #FF3B30;
+  color: #ffffff;
+}
+
+.key-eq {
+  background: #FF9500;
+  color: #ffffff;
+}
+
+.key-active {
+  transform: scale(0.94);
+  filter: brightness(0.95);
+}

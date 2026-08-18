@@ -1,0 +1,73 @@
+/* pages/settings/settings.wxss —— iOS 分组卡片风格 */
+.settings {
+  min-height: 100vh;
+  background: #F2F2F7;
+  padding: 32rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.group {
+  background: #ffffff;
+  border-radius: 22rpx;
+  margin-bottom: 32rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 8rpx 22rpx -16rpx rgba(20, 30, 60, 0.2);
+}
+
+.group-title {
+  font-size: 24rpx;
+  color: #8e8e93;
+  padding: 18rpx 4rpx 10rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96rpx;
+  border-bottom: 1rpx solid #ececf0;
+}
+
+.row-last {
+  border-bottom: none;
+}
+
+.row-label {
+  font-size: 30rpx;
+  color: #1c1c1e;
+}
+
+.options {
+  border-bottom: none;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  padding: 12rpx 0 24rpx;
+}
+
+.opt {
+  flex: 1;
+  min-width: 120rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #1c1c1e;
+  padding: 18rpx 0;
+  border-radius: 16rpx;
+  background: #f2f2f7;
+  border: 2rpx solid transparent;
+  transition: all 0.15s ease;
+}
+
+.opt-on {
+  color: #007AFF;
+  background: rgba(0, 122, 255, 0.1);
+  border-color: #007AFF;
+  font-weight: 600;
+}
+
+.danger-btn {
+  text-align: center;
+  color: #FF3B30;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 32rpx 0;
+}

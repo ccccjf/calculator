@@ -1,0 +1,41 @@
+<!-- pages/calc-dark/calc-dark.wxml -->
+<view class="calc">
+  <!-- 上半屏：历史记录 -->
+  <view class="history">
+    <view class="history-head">
+      <text class="history-title">历史记录</text>
+      <view class="history-actions">
+        <view class="icon-btn" bindtap="toggleSound">{{soundOn ? '声音 开' : '声音 关'}}</view>
+        <view class="icon-btn icon-danger" bindtap="clearHistory">清空</view>
+      </view>
+    </view>
+    <scroll-view class="history-list" scroll-y enable-flex>
+      <block wx:if="{{history.length}}">
+        <view class="history-item" wx:for="{{history}}" wx:key="id"
+              bindtap="tapHistory" data-expr="{{item.expr}}">
+          <text class="history-expr">{{item.expr}} =</text>
+          <text class="history-result">{{item.result}}</text>
+        </view>
+      </block>
+      <view class="history-empty" wx:else>暂无记录</view>
+    </scroll-view>
+  </view>
+
+  <!-- 下半屏：显示区 + 按键 -->
+  <view class="panel">
+    <view class="display">
+      <text class="preview">{{preview}}</text>
+      <text class="main">{{display}}</text>
+    </view>
+
+    <view class="keys">
+      <view class="key-row" wx:for="{{keys}}" wx:for-item="row" wx:key="id">
+        <view class="key {{item.cls}}" wx:for="{{row.cells}}" wx:for-item="item" wx:key="label"
+              hover-class="key-active" bindtap="onKey"
+              data-type="{{item.type}}" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<!-- pages/calculator/calculator.wxml —— 正式版首页 -->
+<view class="calc">
+  <!-- 上半屏：历史记录 -->
+  <view class="history">
+    <view class="history-head">
+      <text class="history-title">历史记录</text>
+      <view class="history-actions">
+        <view class="icon-btn" bindtap="goSettings">设置</view>
+        <view class="icon-btn icon-danger" bindtap="clearHistory">清空</view>
+      </view>
+    </view>
+    <scroll-view class="history-list" scroll-y enable-flex enhanced show-scrollbar="{{false}}">
+      <block wx:if="{{history.length}}">
+        <view class="history-item" wx:for="{{history}}" wx:key="id"
+              bindtap="tapHistory" data-expr="{{item.expr}}">
+          <text class="history-expr">{{item.expr}} =</text>
+          <text class="history-result">{{item.result}}</text>
+        </view>
+      </block>
+      <view class="history-empty" wx:else>暂无记录</view>
+    </scroll-view>
+  </view>
+
+  <!-- 下半屏：显示区 + 按键 -->
+  <view class="panel">
+    <view class="display">
+      <text class="preview">{{preview}}</text>
+      <scroll-view class="main-scroll" scroll-x scroll-left="{{scrollLeft}}" enhanced show-scrollbar="{{false}}">
+        <text class="main">{{display}}</text>
+      </scroll-view>
+    </view>
+
+    <view class="keys">
+      <view class="key-row" wx:for="{{keys}}" wx:for-item="row" wx:key="id">
+        <view class="key {{item.cls}}" wx:for="{{row.cells}}" wx:for-item="item" wx:key="label"
+              hover-class="key-active" hover-start-time="0" hover-stay-time="0" bindtap="onKey"
+              bindlongpress="onKeyLong" bindtouchend="onKeyUp"
+              data-type="{{item.type}}" data-value="{{item.value}}">
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

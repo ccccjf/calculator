@@ -1,0 +1,28 @@
+<!-- pages/settings/settings.wxml -->
+<view class="settings">
+  <view class="group">
+    <view class="row">
+      <text class="row-label">按键音效</text>
+      <switch checked="{{soundOn}}" color="#007AFF" bindchange="onSoundChange" />
+    </view>
+    <view class="row row-last">
+      <text class="row-label">震动反馈</text>
+      <switch checked="{{vibrateOn}}" color="#007AFF" bindchange="onVibrateChange" />
+    </view>
+  </view>
+
+  <view class="group">
+    <view class="group-title">保留历史条数</view>
+    <view class="row options">
+      <view class="opt {{item.value === maxHistory ? 'opt-on' : ''}}"
+            wx:for="{{historyOptions}}" wx:key="value"
+            bindtap="onPickHistory" data-value="{{item.value}}">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="group">
+    <view class="danger-btn" bindtap="clearHistory">清除历史记录</view>
+  </view>
+</view>

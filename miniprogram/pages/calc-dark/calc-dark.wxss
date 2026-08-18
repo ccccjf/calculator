@@ -1,0 +1,167 @@
+/* pages/calc-dark/calc-dark.wxss —— 风格② 深色专业（类系统计算器） */
+.calc {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1C1C1E;
+}
+
+/* 上半屏：历史记录 */
+.history {
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 32rpx 0;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.history-title {
+  font-size: 30rpx;
+  color: #8e8e93;
+  font-weight: 600;
+}
+
+.history-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.icon-btn {
+  font-size: 26rpx;
+  color: #0a84ff;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(10, 132, 255, 0.14);
+}
+
+.icon-danger {
+  color: #ff453a;
+  background: rgba(255, 69, 58, 0.14);
+}
+
+.history-list {
+  flex: 1;
+  overflow: hidden;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 20rpx 24rpx;
+  background: #2c2c2e;
+  border-radius: 22rpx;
+  margin-bottom: 14rpx;
+}
+
+.history-expr {
+  font-size: 26rpx;
+  color: #8e8e93;
+}
+
+.history-result {
+  font-size: 42rpx;
+  color: #f2f2f7;
+  font-weight: 600;
+  margin-top: 4rpx;
+}
+
+.history-empty {
+  text-align: center;
+  color: #5a5a5e;
+  font-size: 28rpx;
+  padding-top: 70rpx;
+}
+
+/* 下半屏：显示区 + 按键 */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16rpx 8rpx 24rpx;
+}
+
+.preview {
+  font-size: 34rpx;
+  color: #8e8e93;
+  min-height: 46rpx;
+}
+
+.main {
+  font-size: 88rpx;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.key-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.key {
+  flex: 1;
+  height: 124rpx;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46rpx;
+  font-weight: 600;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.key-zero {
+  flex: 2;
+}
+
+.key-num {
+  background: #333333;
+  color: #ffffff;
+}
+
+.key-fn {
+  background: #a5a5a5;
+  color: #1c1c1e;
+}
+
+.key-op {
+  background: #FF9F0A;
+  color: #ffffff;
+}
+
+.key-clear {
+  background: #FF453A;
+  color: #ffffff;
+}
+
+.key-eq {
+  background: #FF9F0A;
+  color: #ffffff;
+}
+
+.key-active {
+  transform: scale(0.94);
+  filter: brightness(1.25);
+}
